@@ -1,0 +1,40 @@
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+export type MetroLine = {
+  id: string;
+  line_number: string;
+  line_color: string;
+  created_at: string;
+};
+
+export type Category = {
+  id: string;
+  name: string;
+  slug: string;
+  icon: string;
+  created_at: string;
+};
+
+export type Place = {
+  id: string;
+  name: string;
+  description: string;
+  category_id: string;
+  address: string;
+  arrondissement: number;
+  latitude: number;
+  longitude: number;
+  metro_station: string;
+  metro_line_id: string;
+  rating: number;
+  price_level: number;
+  image_url: string | null;
+  created_at: string;
+  categories?: Category;
+  metro_lines?: MetroLine;
+};
